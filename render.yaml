@@ -1,0 +1,22 @@
+# Render Blueprint: one free web service runs the API and serves the built frontend.
+# Setup steps are in DEPLOY.md.
+services:
+  - type: web
+    name: laundry-mate
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --prefix frontend --include=dev && npm run build --prefix frontend && npm ci --prefix backend --omit=dev
+    startCommand: node backend/src/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TZ # "Today" for bookings follows Indian time
+        value: Asia/Kolkata
+      - key: CLIENT_IP_HEADER # Set by Cloudflare, which is in front of Render
+        value: cf-connecting-ip
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI # Asked for when you create the Blueprint
+        sync: false

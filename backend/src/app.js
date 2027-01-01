@@ -7,6 +7,8 @@ import ownerRoutes from './routes/owner.js';
 import profileRoutes from './routes/profile.js';
 import publicRoutes from './routes/public.js';
 import walletRoutes from './routes/wallet.js';
+import { config } from './config.js';
+import { frontend } from './frontend.js';
 import { HttpError } from './utils.js';
 
 export const app = express();
@@ -19,12 +21,16 @@ app.use((req, _res, next) => {
   next();
 });
 
+app.get('/api/health', (_req, res) => res.json({ ok: true }));
 app.use('/api', publicRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/profile', profileRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/wallet', walletRoutes);
 app.use('/api/owner', ownerRoutes);
+
+// In development Vite serves the frontend instead.
+if (config.isProduction) app.use(frontend(config.frontendDir));
 
 app.use((_req, _res, next) => next(new HttpError(404, 'Not found.')));
 

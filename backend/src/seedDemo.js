@@ -21,6 +21,12 @@ const DEMO_CUSTOMERS = [
 const DAY = 24 * 60 * 60 * 1000;
 const dateString = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
+// The demo passwords are public, so these accounts must never reach a hosted database.
+if (!/^mongodb:\/\/(127\.0\.0\.1|localhost)(:\d+)?\//.test(config.mongoUri)) {
+  console.error('Demo accounts can only be added to a database on this computer. Nothing was changed.');
+  process.exit(1);
+}
+
 async function seed() {
   const mobiles = DEMO_CUSTOMERS.map((c) => c.mobile);
   const existing = await User.find({ mobile: { $in: mobiles } });

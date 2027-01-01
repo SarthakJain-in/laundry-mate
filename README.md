@@ -4,7 +4,7 @@ Laundry booking app: React + Vite frontend, Express + MongoDB backend.
 
 ## Requirements
 
-- Node.js 20.19+ or 22.12+
+- Node.js 20.19+, 22.12+ or 24
 - MongoDB running on `127.0.0.1:27017`
 
 ## First-time setup
@@ -58,6 +58,7 @@ backend/src
   models/       MongoDB schemas
   middleware/   Login checks and rate limits
   db.js         Connection and starting data
+  frontend.js   Serves the built frontend in production
 frontend/src
   pages/        Screens (owner/ for the owner dashboard)
   components/   Layout, chatbot, shared UI
@@ -68,4 +69,4 @@ frontend/src
 
 - UPI, card and wallet top-ups are demo only. No payment gateway is connected.
 - Create the owner account before the site is public, because the first visitor to `/owner/setup` can claim it.
-- Serve it over HTTPS with `NODE_ENV=production`, and send `/api` to the backend from the same domain as the frontend.
+- To put it online, follow [DEPLOY.md](DEPLOY.md).
