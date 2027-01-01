@@ -1,0 +1,9 @@
+{
+  "name": "Laundry Mate",
+  "short_name": "Laundry Mate",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#eaf4f0",
+  "theme_color": "#0b4f4a",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
